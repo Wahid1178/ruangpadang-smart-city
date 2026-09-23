@@ -19,10 +19,14 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    'name',
+    'email',
+    'password',
+    'phone_number',
+    'nik',
+    'role',
+    'avatar_url',
+];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -40,10 +44,31 @@ class User extends Authenticatable
      * @return array<string, string>
      */
     protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+{
+    return [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+    ];
+}
+
+public function mitra()
+{
+    return $this->hasOne(Mitra::class);
+}
+
+public function isAdmin(): bool
+{
+    return $this->role === 'admin';
+}
+
+public function isMitra(): bool
+{
+    return $this->role === 'mitra';
+}
+
+// Relasi tambahan (opsional tapi berguna)
+public function bookings()
+{
+    return $this->hasMany(EventBooking::class);
+}
 }

@@ -9,7 +9,7 @@ class Destinasi extends Model
 {
     use HasFactory;
 
-    protected $table = 'destinasis'; // atau 'destinasi' kalau kamu mau singular
+    protected $table = 'destinasis';
 
     protected $fillable = [
         'nama',
@@ -31,13 +31,12 @@ class Destinasi extends Model
     ];
 
     protected $casts = [
-        'fasilitas' => 'array',      // kalau disimpan sebagai JSON
+        'fasilitas' => 'array',
         'is_gratis' => 'boolean',
         'rating' => 'float',
         'harga_tiket' => 'integer',
     ];
 
-    // Optional: biar slug otomatis dari nama
     public function getRouteKeyName()
     {
         return 'slug';

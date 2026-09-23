@@ -160,54 +160,96 @@
 <div class="w-full h-px bg-surface-container-highest"></div>
 <span class="absolute bg-surface-container-lowest px-4 font-label-md text-label-md text-on-surface-variant">atau kredensial manual</span>
 </div>
-<!-- Main Input Form -->
-<form class="space-y-4" onsubmit="event.preventDefault(); simulateLogin();">
-<!-- Identifier Input -->
-<div class="space-y-1.5">
-<label class="block font-label-lg text-label-lg text-on-surface font-semibold" for="identifier" id="label-identifier">
-                Email, No. WhatsApp, atau NIK
-              </label>
-<div class="relative">
-<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">account_circle</span>
-</div>
-<input class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm focus:outline-none focus:bg-surface transition-all placeholder:text-on-surface-variant/60" id="identifier" placeholder="contoh: sutan.muda@gmail.com / 1371xxxxxxxx" required="" type="text"/>
-</div>
-</div>
-<!-- Password Input -->
-<div class="space-y-1.5">
-<div class="flex items-center justify-between">
-<label class="block font-label-lg text-label-lg text-on-surface font-semibold" for="password">Kata Sandi Akun</label>
-<a class="font-label-md text-label-md text-primary hover:underline" href="#">Lupa Kata Sandi?</a>
-</div>
-<div class="relative">
-<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">key</span>
-</div>
-<input class="w-full pl-10 pr-12 py-3 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm focus:outline-none focus:bg-surface transition-all placeholder:text-on-surface-variant/60" id="password" placeholder="Masukkan 8+ karakter aman" required="" type="password"/>
-<button aria-label="Tampilkan / Sembunyikan Kata Sandi" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-on-surface-variant hover:text-on-surface transition-colors" onclick="togglePasswordVisibility()" type="button">
-<span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
-</button>
-</div>
-</div>
-<!-- Remember Me & Security Meta -->
-<div class="flex items-center justify-between pt-1">
-<label class="flex items-center gap-2 cursor-pointer select-none">
-<input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary" id="remember-me" type="checkbox"/>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Ingat saya di peramban ini</span>
-</label>
-<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[16px] text-emerald-700">format_image_left</span>
-<span class="text-emerald-700 font-medium">SSO Aktif</span>
-</div>
-</div>
-<!-- Primary Login CTA Button -->
-<div class="pt-2">
-<button class="w-full py-3.5 px-6 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer group" id="submit-btn" type="submit">
-<span id="btn-text">Masuk ke RuangPadang</span>
-<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-</button>
-</div>
+{{-- Error Messages --}}
+@if ($errors->any())
+    <div class="mb-4 p-4 rounded-xl bg-error-container text-on-error-container">
+        <ul class="list-disc list-inside font-body-sm text-body-sm">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+{{-- Main Input Form --}}
+<form class="space-y-4" method="POST" action="{{ route('login') }}">
+    @csrf
+
+    {{-- Identifier / Email Input --}}
+    <div class="space-y-1.5">
+        <label class="block font-label-lg text-label-lg text-on-surface font-semibold" for="email" id="label-identifier">
+            Email
+        </label>
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+                <span class="material-symbols-outlined text-[20px]">account_circle</span>
+            </div>
+            <input
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm focus:outline-none focus:bg-surface transition-all placeholder:text-on-surface-variant/60"
+                id="email"
+                name="email"
+                type="email"
+                value="{{ old('email') }}"
+                placeholder="contoh: sutan.muda@gmail.com"
+                required
+                autofocus
+            />
+        </div>
+    </div>
+
+    {{-- Password Input --}}
+    <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+            <label class="block font-label-lg text-label-lg text-on-surface font-semibold" for="password">Kata Sandi Akun</label>
+            <a class="font-label-md text-label-md text-primary hover:underline" href="{{ route('password.request') }}">
+                Lupa Kata Sandi?
+            </a>
+        </div>
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
+                <span class="material-symbols-outlined text-[20px]">key</span>
+            </div>
+            <input
+                class="w-full pl-10 pr-12 py-3 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md shadow-sm focus:outline-none focus:bg-surface transition-all placeholder:text-on-surface-variant/60"
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Masukkan 8+ karakter aman"
+                required
+            />
+            <button aria-label="Tampilkan / Sembunyikan Kata Sandi"
+                    class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-on-surface-variant hover:text-on-surface transition-colors"
+                    onclick="togglePasswordVisibility()"
+                    type="button">
+                <span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
+            </button>
+        </div>
+    </div>
+
+    {{-- Remember Me --}}
+    <div class="flex items-center justify-between pt-1">
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input class="w-4 h-4 rounded text-primary focus:ring-primary accent-primary"
+                   id="remember-me"
+                   name="remember"
+                   type="checkbox"/>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">Ingat saya di peramban ini</span>
+        </label>
+        <div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+            <span class="material-symbols-outlined text-[16px] text-emerald-700">format_image_left</span>
+            <span class="text-emerald-700 font-medium">SSO Aktif</span>
+        </div>
+    </div>
+
+    {{-- Primary Login CTA Button --}}
+    <div class="pt-2">
+        <button class="w-full py-3.5 px-6 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer group"
+                id="submit-btn"
+                type="submit">
+            <span id="btn-text">Masuk ke RuangPadang</span>
+            <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
+    </div>
 </form>
 <!-- Municipal Compliance & Encryption Assurance -->
 <div class="mt-6 p-3.5 rounded-xl bg-surface-container-low flex items-center gap-3">

@@ -1,21 +1,19 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Kuliner;
 
 class KulinerController extends Controller
 {
     public function index()
-    {
-        return view('pages.kuliner.index');
-    }
+{
+    $kuliners = Kuliner::where('status', 'aktif')->latest()->paginate(12);
+    return view('pages.kuliner.index', compact('kuliners'));
+}
 
-    public function show(string $slug)
-    {
-        $restoran = [
-            'slug' => $slug,
-            'nama' => 'RM Selamat',
-        ];
-
-        return view('pages.kuliner.show', compact('restoran'));
-    }
+public function show(string $slug)
+{
+    $kuliner = Kuliner::where('slug', $slug)->firstOrFail();
+    return view('pages.kuliner.show', compact('kuliner'));
+}
 }

@@ -425,10 +425,10 @@
 <span class="text-primary font-label-caps text-label-caps uppercase tracking-wider font-bold">Suara Wisatawan</span>
 <h2 class="font-headline-md text-headline-md text-on-surface">Ulasan &amp; Penilaian Pengunjung</h2>
 </div>
-<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1.5 self-start sm:self-auto">
-<span class="material-symbols-outlined text-[18px]">rate_review</span>
-                Tulis Ulasan Destinasi
-              </button>
+<a href="{{ route('ulasan.create', ['tipe' => 'wisata', 'slug' => $destinasi->slug]) }}" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1.5 self-start sm:self-auto">
+    <span class="material-symbols-outlined text-[18px]">rate_review</span>
+    Tulis Ulasan Destinasi
+</a>
 </div>
 <!-- Score Summary Card with Progress Rings / Bars -->
 <div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
@@ -671,10 +671,20 @@
 </div>
 <!-- CTA Buttons -->
 <div class="flex flex-col gap-2 pt-1">
-<button class="w-full py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]" type="submit">
-<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
-<span>Beli Tiket E-Retribusi (QRIS)</span>
-</button>
+{{-- Ganti seluruh form action / tombol submit menjadi --}}
+<a href="{{ route('retribusi.step1', ['destinasi' => $destinasi->slug]) }}"
+   class="w-full py-3 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]">
+
+    <span class="material-symbols-outlined text-[20px]">
+        qr_code_2
+    </span>
+
+    <span>
+        Beli Tiket E-Retribusi (QRIS)
+    </span>
+
+</a>
+
 <a class="w-full py-2.5 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors" href="#section-rute">
 <span class="material-symbols-outlined text-[18px]">navigation</span>
 <span>Rencanakan Petunjuk Rute</span>

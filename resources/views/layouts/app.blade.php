@@ -1,27 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'RuangPadang') — Platform Digital Kota Padang</title>
 
+    <title>@yield('title', 'RuangPadang') — Portal Wisata Kota Padang</title>
+
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
-    <style>
-        @layer base {
-            html, body { margin: 0; padding: 0; }
-            body { overscroll-behavior: none; }
-            main > :first-child { margin-top: 0 !important; }
-            main > :last-child { margin-bottom: 0 !important; }
-        }
-        ::-webkit-scrollbar { display: none; }
-    </style>
-
+    <!-- Tailwind CDN + Config (sementara, nanti pindah ke Vite) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script id="tailwind-config">
         tailwind.config = {
@@ -105,25 +98,55 @@
                         "headline-sm": ["Plus Jakarta Sans"],
                         "headline-xl": ["Plus Jakarta Sans"],
                         "display-hero-mobile": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"],
                         "headline-lg": ["Plus Jakarta Sans"],
-                        "display-hero": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
                         "body-md": ["Inter"],
-                        "label-lg": ["Plus Jakarta Sans"]
+                        "display-hero": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "body-sm": ["13px", {lineHeight: "20px", fontWeight: "400"}],
+                        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+                        "label-md": ["12px", {lineHeight: "16px", fontWeight: "600"}],
+                        "title-md": ["16px", {lineHeight: "24px", fontWeight: "600"}],
+                        "headline-xl-mobile": ["30px", {lineHeight: "38px", fontWeight: "700"}],
+                        "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "700"}],
+                        "label-caps": ["11px", {lineHeight: "16px", fontWeight: "700"}],
+                        "headline-sm": ["20px", {lineHeight: "28px", fontWeight: "600"}],
+                        "headline-xl": ["40px", {lineHeight: "48px", fontWeight: "700"}],
+                        "display-hero-mobile": ["36px", {lineHeight: "44px", fontWeight: "800"}],
+                        "label-lg": ["14px", {lineHeight: "20px", fontWeight: "600"}],
+                        "headline-lg": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+                        "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}],
+                        "body-md": ["15px", {lineHeight: "24px", fontWeight: "400"}],
+                        "display-hero": ["56px", {lineHeight: "64px", fontWeight: "800"}]
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        @layer base {
+            html, body { margin: 0; padding: 0; }
+            body { overscroll-behavior: none; }
+            main > :first-child { margin-top: 0 !important; }
+            main > :last-child { margin-bottom: 0 !important; }
+        }
+        ::-webkit-scrollbar { display: none; }
+    </style>
+
     @stack('styles')
 </head>
 <body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
-    @include('components.navbar')
 
-    <main class="pt-20">
+    @include('layouts.navigation')
+
+    <main class="w-full pt-20 bg-surface min-h-screen">
         @yield('content')
     </main>
 
-    @include('components.footer')
+    @include('layouts.footer')
 
     @stack('scripts')
 </body>
