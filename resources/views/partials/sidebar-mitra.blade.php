@@ -1,41 +1,91 @@
-<aside class="hidden lg:flex lg:flex-col fixed inset-y-0 left-0 w-64 bg-[#1E2124] text-white z-30">
-    <div class="h-16 flex items-center px-6 border-b border-white/10">
-        <span class="font-jakarta font-bold text-lg">RuangPadang</span>
-        <span class="ml-2 text-[10px] uppercase tracking-wide bg-[#D4A017] text-[#1E2124] px-2 py-0.5 rounded-full">Mitra</span>
+<aside
+    style="position:fixed; left:0; top:0; height:100%; width:288px; z-index:50; display:flex; flex-direction:column; justify-content:space-between; background:#303336; color:#fff; box-shadow:0 1px 8px rgba(0,0,0,0.06);"
+>
+    <div>
+        {{-- Brand --}}
+        <div style="height:64px; padding:0 24px; display:flex; align-items:center; gap:12px; background:rgba(70,73,76,0.4);">
+            <img
+                src="{{ asset('images/logo-ruangpadang.png') }}"
+                alt="RuangPadang"
+                style="height:36px; width:auto; object-fit:contain;"
+                onerror="this.style.display='none';"
+            />
+            <div>
+                <div style="font-weight:600; font-size:16px; color:#fff;">RuangPadang</div>
+                <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:#f6be39;">Portal Mitra Usaha</div>
+            </div>
+        </div>
+
+        {{-- Menu --}}
+        <div style="padding:12px 16px;">
+            <div style="padding:4px 8px; margin-bottom:4px; font-size:10px; font-weight:700; text-transform:uppercase; color:#b6b8bc;">
+                Navigasi Kelola
+            </div>
+
+            @php
+                $url = function ($name) {
+                    try {
+                        return \Illuminate\Support\Facades\Route::has($name) ? route($name) : '#';
+                    } catch (\Throwable $e) {
+                        return '#';
+                    }
+                };
+                $active = request()->routeIs('mitra.dashboard');
+            @endphp
+
+            <nav style="display:flex; flex-direction:column; gap:4px;">
+                <a href="{{ $url('mitra.dashboard') }}"
+                   style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; {{ request()->routeIs('mitra.dashboard') ? 'background:#8b1e26;color:#fff;' : 'color:#c5c6ca;' }}">
+                    <span class="material-symbols-outlined" style="font-size:20px;">space_dashboard</span>
+                    Ringkasan / Overview
+                </a>
+
+                <a href="{{ $url('mitra.pesanan.index') }}"
+                   style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; {{ request()->routeIs('mitra.pesanan.*') ? 'background:#8b1e26;color:#fff;' : 'color:#c5c6ca;' }}">
+                    <span class="material-symbols-outlined" style="font-size:20px;">table_restaurant</span>
+                    Reservasi &amp; Pesanan
+                </a>
+
+                <a href="{{ $url('mitra.produk.index') }}"
+                   style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; {{ request()->routeIs('mitra.produk.*') ? 'background:#8b1e26;color:#fff;' : 'color:#c5c6ca;' }}">
+                    <span class="material-symbols-outlined" style="font-size:20px;">restaurant_menu</span>
+                    Manajemen Produk
+                </a>
+
+                <a href="{{ $url('mitra.event.index') }}"
+                   style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; {{ request()->routeIs('mitra.event.*') ? 'background:#8b1e26;color:#fff;' : 'color:#c5c6ca;' }}">
+                    <span class="material-symbols-outlined" style="font-size:20px;">confirmation_number</span>
+                    Tiket &amp; Event
+                </a>
+
+                <a href="{{ $url('mitra.ulasan.index') }}"
+                   style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; {{ request()->routeIs('mitra.ulasan.*') ? 'background:#8b1e26;color:#fff;' : 'color:#c5c6ca;' }}">
+                    <span class="material-symbols-outlined" style="font-size:20px;">reviews</span>
+                    Ulasan Pengunjung
+                </a>
+
+                <a href="{{ $url('mitra.keuangan.index') }}"
+                   style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; {{ request()->routeIs('mitra.keuangan.*') ? 'background:#8b1e26;color:#fff;' : 'color:#c5c6ca;' }}">
+                    <span class="material-symbols-outlined" style="font-size:20px;">payments</span>
+                    Laporan Penjualan
+                </a>
+
+                <a href="{{ $url('mitra.profile.edit') }}"
+                   style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; {{ request()->routeIs('mitra.profile.*') ? 'background:#8b1e26;color:#fff;' : 'color:#c5c6ca;' }}">
+                    <span class="material-symbols-outlined" style="font-size:20px;">storefront</span>
+                    Pengaturan Gerai
+                </a>
+            </nav>
+        </div>
     </div>
 
-    <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
-        <a href="{{ route('mitra.profile.edit') }}"
-           class="flex items-center gap-3 px-3 py-2 rounded-lg {{ request()->routeIs('mitra.profile.*') ? 'bg-[#8B1E26] text-white' : 'text-white/70 hover:bg-white/5' }}">
-            Profil & Operasional
-        </a>
-        <a href="{{ route('mitra.produk.index') }}"
-           class="flex items-center gap-3 px-3 py-2 rounded-lg {{ request()->routeIs('mitra.produk.*') ? 'bg-[#8B1E26] text-white' : 'text-white/70 hover:bg-white/5' }}">
-            Produk & Layanan
-        </a>
-        <a href="{{ route('mitra.pesanan.index') }}"
-           class="flex items-center gap-3 px-3 py-2 rounded-lg {{ request()->routeIs('mitra.pesanan.*') ? 'bg-[#8B1E26] text-white' : 'text-white/70 hover:bg-white/5' }}">
-            Pesanan & Reservasi
-        </a>
-        <a href="{{ route('mitra.event.index') }}"
-           class="flex items-center gap-3 px-3 py-2 rounded-lg {{ request()->routeIs('mitra.event.*') ? 'bg-[#8B1E26] text-white' : 'text-white/70 hover:bg-white/5' }}">
-            Event & Tiket
-        </a>
-        <a href="{{ route('mitra.ulasan.index') }}"
-           class="flex items-center gap-3 px-3 py-2 rounded-lg {{ request()->routeIs('mitra.ulasan.*') ? 'bg-[#8B1E26] text-white' : 'text-white/70 hover:bg-white/5' }}">
-            Ulasan & Reputasi
-        </a>
-        <a href="{{ route('mitra.keuangan.index') }}"
-           class="flex items-center gap-3 px-3 py-2 rounded-lg {{ request()->routeIs('mitra.keuangan.*') ? 'bg-[#8B1E26] text-white' : 'text-white/70 hover:bg-white/5' }}">
-            Laporan Keuangan
-        </a>
-    </nav>
-
-    <div class="p-4 border-t border-white/10 text-sm">
-        <p class="font-semibold">{{ auth()->user()->name }}</p>
-        <form action="{{ route('logout') }}" method="POST" class="mt-2">
-            @csrf
-            <button type="submit" class="text-white/60 hover:text-white text-xs">Keluar</button>
-        </form>
+    <div style="padding:16px;">
+        <div style="padding:16px; border-radius:12px; background:rgba(70,73,76,0.5);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span class="material-symbols-outlined" style="font-size:20px; color:#f6be39;">verified</span>
+                <span style="font-size:14px; font-weight:600; color:#fff;">Mitra Terverifikasi</span>
+            </div>
+            <p style="font-size:12px; color:#b6b8bc; margin:0;">{{ auth()->user()->name ?? 'Mitra Usaha' }}</p>
+        </div>
     </div>
 </aside>

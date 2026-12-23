@@ -22,7 +22,7 @@
             <div class="flex flex-col gap-space-sm">
                 <h4 class="font-title-md text-title-md text-on-surface font-bold">Jelajahi</h4>
                 <div class="flex flex-col gap-space-xs">
-                    <a href="{{ route('destinasi.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Destinasi Wisata</a>
+                    <a href="{{ route('wisata.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Destinasi Wisata</a>
                     <a href="{{ route('kuliner.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Kuliner Legendaris</a>
                     <a href="{{ route('event.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Agenda & Festival</a>
                     <a href="{{ route('tentang.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Budaya & Warisan</a>

@@ -40,6 +40,20 @@ class ProfileController extends Controller
     /**
      * Delete the user's account.
      */
+    /** E-tiket saya: tiket event (Modul Event) & tiket masuk destinasi (e-retribusi Modul Wisata). */
+    public function etiketSaya(Request $request): View
+    {
+        $user = $request->user();
+
+        $event = \App\Models\EventBooking::with('event')
+            ->where(fn ($q) => $q->where('user_id', $user->id)->orWhere('customer_email', $user->email))
+            ->latest()->get();
+
+        $retribusi = \App\Models\RetribusiBooking::with('destinasi')->where('email', $user->email)->latest()->get();
+
+        return view('profile.etiket', compact('event', 'retribusi'));
+    }
+
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [

@@ -10,36 +10,66 @@ class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $mitra = $request->user()->mitra;
+        $mitra = $request->user()->mitra()->firstOrFail();
 
-        $orders = $mitra->orders()
-            ->with('items')
-            ->when($request->status, fn ($q) => $q->where('status', $request->status))
-            ->when($request->date, fn ($q) => $q->whereDate('reservation_date', $request->date))
-            ->latest()
-            ->paginate(15);
+        $status = $request->get('status', 'all'); // all, pending, processing, ready, completed, cancelled
 
-        return view('mitra.pesanan.index', compact('orders'));
+        $query = $mitra->orders()->with(['items', 'user'])->latest();
+
+        if ($status !== 'all') {
+            $query->where('status', $status);
+        }
+
+        $orders = $query->paginate(15)->withQueryString();
+
+        $stats = [
+            'all'        => $mitra->orders()->count(),
+            'pending'    => $mitra->orders()->where('status', 'pending')->count(),
+            'processing' => $mitra->orders()->where('status', 'processing')->count(),
+            'ready'      => $mitra->orders()->where('status', 'ready')->count(),
+            'completed'  => $mitra->orders()->where('status', 'completed')->count(),
+        ];
+
+        $todayCount = $mitra->orders()->whereDate('created_at', today())->count();
+        $todayOmzet = $mitra->orders()
+            ->whereDate('created_at', today())
+            ->whereIn('status', ['completed', 'ready', 'processing'])
+            ->sum('total_amount');
+
+        return view('mitra.pesanan.index', compact(
+            'mitra', 'orders', 'stats', 'status', 'todayCount', 'todayOmzet'
+        ));
     }
 
-    public function show(MitraOrder $order)
+    public function show(MitraOrder $pesanan)
     {
-        abort_unless($order->mitra_id === auth()->user()->mitra->id, 403);
-        $order->load('items', 'transaction');
+        $this->authorizeMitra($pesanan);
+        $pesanan->load(['items.product', 'user']);
 
-        return view('mitra.pesanan.show', compact('order'));
+        return view('mitra.pesanan.show', ['order' => $pesanan]);
     }
 
     public function updateStatus(Request $request, MitraOrder $order)
     {
-        abort_unless($order->mitra_id === auth()->user()->mitra->id, 403);
+        $this->authorizeMitra($order);
 
         $data = $request->validate([
-            'status' => 'required|in:pending,confirmed,processing,completed,cancelled',
+            'status' => 'required|in:pending,processing,ready,completed,cancelled',
+            'note'   => 'nullable|string|max:500',
         ]);
 
-        $order->update($data);
+        $order->update([
+            'status' => $data['status'],
+            'status_note' => $data['note'] ?? $order->status_note,
+        ]);
 
-        return back()->with('success', 'Status pesanan berhasil diperbarui.');
+        return back()->with('success', 'Status pesanan diperbarui menjadi: ' . ucfirst($data['status']));
+    }
+
+    private function authorizeMitra(MitraOrder $order)
+    {
+        if ($order->mitra_id !== auth()->user()->mitra->id) {
+            abort(403);
+        }
     }
 }

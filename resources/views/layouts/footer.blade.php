@@ -25,10 +25,10 @@
             <div class="flex flex-col gap-space-sm">
                 <h4 class="font-title-md text-title-md text-on-surface font-bold">Eksplorasi</h4>
                 <div class="flex flex-col gap-space-xs">
-                    <a href="{{ route('destinasi.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Destinasi Wisata</a>
+                    <a href="{{ route('wisata.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Destinasi Wisata</a>
                     <a href="{{ route('kuliner.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Kuliner Minang</a>
                     <a href="{{ route('event.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Agenda & Festival</a>
-                    <a href="{{ route('event.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Budaya & Warisan</a>
+                    <a href="{{ route('wisata.index', ['kategori' => 'budaya']) }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Budaya & Warisan</a>
                 </div>
             </div>
 
@@ -38,8 +38,8 @@
                 <div class="flex flex-col gap-space-xs">
                     <a href="{{ route('laporan.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Laporan Aspirasi Warga</a>
                     <a href="{{ route('event.tiket') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Cek Tiket Event</a>
-                    <a href="{{ route('tentang.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Panduan Wisatawan</a>
-                    <a href="{{ route('tentang.index') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Titik WiFi Gratis</a>
+                    <a href="{{ route('panduan') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Panduan Wisatawan</a>
+                    <a href="{{ route('peta') }}" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors">Peta Terpadu</a>
                 </div>
             </div>
 
@@ -66,8 +66,8 @@
         <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant">
             <p>© {{ date('Y') }} Pemerintah Kota Padang & Komunitas Kreatif RuangPadang. Hak Cipta Dilindungi.</p>
             <div class="flex items-center gap-space-lg">
-                <a href="#" class="hover:text-primary transition-colors">Kebijakan Privasi</a>
-                <a href="#" class="hover:text-primary transition-colors">Syarat & Ketentuan</a>
+                <a href="{{ route('tentang.index') }}#privasi" class="hover:text-primary transition-colors">Kebijakan Privasi</a>
+                <a href="{{ route('tentang.index') }}#ketentuan" class="hover:text-primary transition-colors">Syarat & Ketentuan</a>
             </div>
         </div>
     </div>

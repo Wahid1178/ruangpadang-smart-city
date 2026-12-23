@@ -12,9 +12,20 @@ class Ulasan extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'ulasanable_id', 'ulasanable_type',
-        'rating', 'judul', 'isi',
-        'waktu_kunjungan', 'pengeluaran', 'rombongan', 'status',
+        'user_id',
+        'ulasanable_type',
+        'ulasanable_id',
+        'booking_id',
+        'ticket_code',
+        'reviewer_name',
+        'reviewer_email',
+        'rating',
+        'judul',
+        'isi',
+        'waktu_kunjungan',
+        'pengeluaran',
+        'rombongan',
+        'status',
     ];
 
     public function user(): BelongsTo

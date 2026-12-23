@@ -99,4 +99,16 @@ class ProfileController extends Controller
 
         return back()->with('success', 'Jam operasional berhasil diperbarui.');
     }
+
+    public function publicView(Request $request)
+{
+    $mitra = $request->user()->mitra()->with('category')->firstOrFail();
+    return view('mitra.profile.public', compact('mitra'));
+}
+
+public function rekap(Request $request)
+{
+    $mitra = $request->user()->mitra()->with(['documents', 'operationalHours'])->firstOrFail();
+    return view('mitra.profile.rekap', compact('mitra'));
+}
 }

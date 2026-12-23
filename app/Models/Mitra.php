@@ -48,24 +48,25 @@ class Mitra extends Model
     }
 
     public function products()
-    {
-        return $this->hasMany(MitraProduct::class);
-    }
+{
+    return $this->hasMany(\App\Models\MitraProduct::class);
+}
 
     public function orders()
     {
         return $this->hasMany(MitraOrder::class);
     }
 
-    public function events()
-    {
-        return $this->hasMany(MitraEvent::class);
-    }
+    // app/Models/Mitra.php
+public function events()
+{
+    return $this->hasMany(\App\Models\MitraEvent::class);
+}
 
     public function reviews()
-    {
-        return $this->hasMany(MitraReview::class);
-    }
+{
+    return $this->hasMany(\App\Models\MitraReview::class);
+}
 
     public function transactions()
     {

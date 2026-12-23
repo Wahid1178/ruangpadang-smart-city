@@ -1,3 +1,174 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+
+/*
+ * RuangPadang — sistem desain "Kertas & Marawa"
+ * Panduan kota bergaya editorial: latar kertas hangat, tinta gelap, dan tiga warna
+ * marawa Minangkabau (hitam · kunyit · merah laterit) dipakai hemat sebagai aksen.
+ */
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Merah laterit / cabai — aksen utama */
+    --color-marawa-50: #fbf2ef;
+    --color-marawa-100: #f5e0da;
+    --color-marawa-200: #eabdb2;
+    --color-marawa-300: #d98d7d;
+    --color-marawa-400: #c2604c;
+    --color-marawa-500: #a9432f;
+    --color-marawa-600: #8f2f1f;
+    --color-marawa-700: #76271b;
+    --color-marawa-800: #5c1f16;
+    --color-marawa-900: #3e1510;
+
+    /* Kunyit — sorotan, rating, harga */
+    --color-emas-50: #fbf5e6;
+    --color-emas-100: #f5e7c2;
+    --color-emas-200: #ebd08a;
+    --color-emas-300: #dfb656;
+    --color-emas-400: #d19f2f;
+    --color-emas-500: #bf8a1c;
+    --color-emas-600: #9c6f14;
+    --color-emas-700: #7a5612;
+
+    /* Laut — informasi, peta, status netral */
+    --color-laut-50: #eef5f5;
+    --color-laut-100: #d9e9ea;
+    --color-laut-500: #2f6c74;
+    --color-laut-600: #255a61;
+    --color-laut-700: #1e4a50;
+
+    --color-arang: #1d1b18;
+    --color-krem: #f4efe6;
+    --color-krem-200: #e9e1d3;
+    --color-kertas: #fbf8f2;
+
+    --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+    body { @apply bg-krem text-arang font-sans antialiased; font-feature-settings: 'ss01'; }
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+    .font-display { font-family: var(--font-display); }
+    p { text-wrap: pretty; }
+    ::selection { background: var(--color-emas-200); color: var(--color-arang); }
+    :focus-visible { outline: 2px solid var(--color-marawa-600); outline-offset: 2px; }
+    [x-cloak] { display: none !important; }
+    img { background-color: var(--color-krem-200); }
+    img[data-fallback] { object-fit: cover; }
+    button, [role="button"] { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+}
+
+/* ---------- Tombol ---------- */
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition duration-150 select-none;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marawa-600 active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary { @apply btn bg-marawa-600 text-white hover:bg-marawa-700; }
+@utility btn-ink { @apply btn bg-arang text-krem hover:bg-black; }
+@utility btn-gold { @apply btn bg-emas-300 text-arang hover:bg-emas-200; }
+@utility btn-outline { @apply btn border border-arang/20 bg-transparent text-arang hover:border-arang hover:bg-arang/[.03]; }
+@utility btn-ghost { @apply btn text-arang/75 hover:bg-arang/5 hover:text-arang; }
+@utility btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800; }
+@utility btn-sm { @apply min-h-9! rounded-md! px-3! py-1.5! text-[13px]!; }
+
+/* ---------- Permukaan ---------- */
+@utility card { @apply rounded-lg border border-arang/10 bg-kertas; }
+@utility panel { @apply rounded-lg border border-arang/10 bg-white; }
+@utility rule { @apply border-t border-arang/12; }
+
+/* ---------- Formulir ---------- */
+@utility input {
+    @apply block w-full rounded-md border border-arang/15 bg-white px-3.5 py-2.5 text-sm text-arang transition placeholder:text-stone-400;
+    @apply focus:border-marawa-600 focus:ring-3 focus:ring-marawa-600/15 focus:outline-none;
+    @apply aria-invalid:border-red-600 disabled:bg-krem disabled:text-stone-500;
+}
+@utility label { @apply mb-1.5 block text-[13px] font-semibold text-arang; }
+@utility hint { @apply mt-1 text-xs text-stone-500; }
+@utility error { @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-red-700; }
+
+/* ---------- Label & penanda ---------- */
+@utility badge { @apply inline-flex items-center gap-1 rounded-[3px] px-2 py-0.5 text-[11px] leading-4 font-semibold tracking-wide whitespace-nowrap; }
+@utility kicker { @apply font-sans text-[11px] font-semibold tracking-[.18em] uppercase; }
+@utility meta { @apply font-mono text-[12px] tracking-tight text-stone-500; }
+@utility chip {
+    @apply inline-flex min-h-9 items-center gap-1.5 rounded-md border border-arang/15 bg-transparent px-3 text-[13px] font-medium text-arang/80 transition;
+    @apply hover:border-arang/40 hover:text-arang;
+}
+@utility chip-active { @apply border-arang bg-arang text-krem hover:border-arang hover:text-krem; }
+@utility link { @apply font-semibold text-marawa-700 underline decoration-marawa-700/30 underline-offset-4 transition hover:decoration-marawa-700; }
+
+/* ---------- Tabel panel ---------- */
+@utility table-rp {
+    @apply min-w-full text-sm;
+    & thead th { @apply border-b border-arang/15 px-4 py-3 text-left text-[11px] font-semibold tracking-[.12em] whitespace-nowrap text-stone-500 uppercase; }
+    & tbody td { @apply border-b border-arang/[.07] px-4 py-3.5 align-top; }
+    & tbody tr { @apply transition-colors hover:bg-krem/60; }
+    & tbody tr:last-child td { @apply border-b-0; }
+}
+
+/* ---------- Motif ---------- */
+/* Marawa: hitam · kunyit · merah — dipakai sebagai garis tanda tangan, bukan dekorasi penuh */
+.marawa-stripe { background: linear-gradient(90deg, #1d1b18 0 33.34%, #d19f2f 33.34% 66.67%, #8f2f1f 66.67% 100%); }
+/* Pola pucuak rabuang (rebung) songket, sangat halus — untuk bidang gelap */
+.songket-bg {
+    background-color: #1d1b18;
+    background-image:
+        linear-gradient(135deg, rgba(209,159,47,.07) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(209,159,47,.07) 25%, transparent 25%);
+    background-size: 22px 22px;
+}
+
+/* Gambar: bingkai dengan zoom halus saat hover */
+.img-zoom { transition: transform .7s var(--ease-out-soft); }
+.group:hover .img-zoom { transform: scale(1.035); }
+
+/* Teks deskripsi panjang */
+.prose-rp { @apply text-[17px] leading-[1.75] text-stone-700; }
+.prose-rp p + p { margin-top: 1.1em; }
+.dropcap::first-letter { float: left; font-family: var(--font-display); font-size: 3.6em; line-height: .85; padding: .08em .12em 0 0; color: var(--color-marawa-700); }
+
+/* Gulir horizontal tanpa scrollbar tebal */
+.scroll-x { overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; }
+@media (min-width: 640px) { .scroll-x { scroll-padding-inline: 0; } }
+.scroll-x > * { scroll-snap-align: start; }
+
+/* Sidebar panel saat dibuka di layar kecil */
+#sidebar:not(.hidden) { display: flex; }
+@media (max-width: 1023px) { #sidebar:not(.hidden) { box-shadow: 0 0 0 100vmax rgba(29,27,24,.45); } }
+
+/* Flash */
+[data-flash] { animation: flash-in .35s var(--ease-out-soft); }
+@keyframes flash-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- Leaflet ---------- */
+.leaflet-container { font-family: var(--font-sans); z-index: 0; background: #e9e1d3; }
+.rp-pin { width: 18px; height: 18px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(29,27,24,.45); }
+.rp-pin--lg { width: 24px; height: 24px; border-width: 4px; }
+.leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: 0 6px 24px rgba(29,27,24,.18); }
+.leaflet-popup-content { margin: 10px 12px; font-size: 13px; }
+.leaflet-popup-tip { box-shadow: none; }
+.leaflet-control-zoom a { color: var(--color-arang) !important; }
+.leaflet-bar { border: 1px solid rgba(29,27,24,.15) !important; box-shadow: none !important; border-radius: 6px !important; overflow: hidden; }
+
+@media print {
+    header, footer, .no-print { display: none !important; }
+    body { background: #fff; }
+}

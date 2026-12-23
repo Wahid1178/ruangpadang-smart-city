@@ -1,0 +1,114 @@
+/*
+ * RuangPadang — komponen UI bersama untuk SEMUA halaman (publik & dashboard).
+ * Satu palet: primary #6b0212 · primary-container #8b1e26 · secondary #795900 · surface #f9f9f6.
+ * Kelas lama dari modul Wisata/Kuliner/Event (btn, input, chip, panel, kicker, marawa-*, arang-*, emas-*)
+ * dipetakan ke palet ini agar tampilan antarhalaman konsisten.
+ */
+:root {
+    --rp-primary: #6b0212;
+    --rp-primary-2: #8b1e26;
+    --rp-primary-soft: #ffdad8;
+    --rp-secondary: #795900;
+    --rp-secondary-soft: #ffdfa0;
+    --rp-surface: #f9f9f6;
+    --rp-surface-low: #f4f4f1;
+    --rp-surface-mid: #eeeeeb;
+    --rp-card: #ffffff;
+    --rp-text: #1a1c1b;
+    --rp-muted: #574140;
+    --rp-line: #e8e1df;
+    --rp-line-strong: #debfbe;
+    --rp-radius: 0.75rem;
+}
+
+.font-display, .font-jakarta { font-family: "Plus Jakarta Sans", sans-serif; }
+.font-inter { font-family: "Inter", sans-serif; }
+
+/* ---------- Tombol ---------- */
+.btn, .btn-primary, .btn-ink, .btn-outline, .btn-ghost, .btn-secondary, .btn-danger, .btn-success {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    border-radius: .625rem; padding: .6rem 1.1rem; font: 600 .875rem/1.25rem "Plus Jakarta Sans", sans-serif;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background-color .15s, color .15s, box-shadow .15s;
+    white-space: nowrap;
+}
+.btn { background: var(--rp-surface-low); color: var(--rp-text); border-color: var(--rp-line); }
+.btn:hover { background: var(--rp-surface-mid); }
+.btn-primary, .btn-ink { background: var(--rp-primary-2); color: #fff !important; }
+.btn-primary:hover, .btn-ink:hover { background: var(--rp-primary); box-shadow: 0 2px 8px rgba(107, 2, 18, .2); }
+.btn-secondary { background: var(--rp-secondary-soft); color: #5c4300 !important; }
+.btn-secondary:hover { background: #ffd27a; }
+.btn-outline { background: #fff; color: var(--rp-primary-2) !important; border-color: var(--rp-line-strong); }
+.btn-outline:hover { background: var(--rp-primary-soft); }
+.btn-ghost { background: transparent; color: var(--rp-muted) !important; }
+.btn-ghost:hover { background: var(--rp-surface-low); color: var(--rp-text) !important; }
+.btn-danger { background: #ba1a1a; color: #fff !important; }
+.btn-danger:hover { background: #93000a; }
+.btn-success { background: #15803d; color: #fff !important; }
+.btn-success:hover { background: #166534; }
+.btn-sm { padding: .4rem .8rem; font-size: .8125rem; }
+.btn-xs { padding: .25rem .55rem; font-size: .75rem; border-radius: .5rem; }
+.btn[disabled], .btn-primary[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* ---------- Form ---------- */
+.label { display: block; margin-bottom: .35rem; font: 600 .8125rem/1.25rem "Plus Jakarta Sans", sans-serif; color: var(--rp-text); }
+.input, .select, .textarea {
+    width: 100%; border-radius: .625rem; border: 1px solid #d9d0ce; background: #fff;
+    padding: .6rem .85rem; font: 400 .875rem/1.35rem "Inter", sans-serif; color: var(--rp-text);
+    transition: border-color .15s, box-shadow .15s;
+}
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--rp-primary-2); box-shadow: 0 0 0 3px rgba(139, 30, 38, .12); }
+.input.pl-9 { padding-left: 2.25rem; }
+.error { margin-top: .3rem; font-size: .75rem; color: #b91c1c; }
+.hint { margin-top: .3rem; font-size: .75rem; color: var(--rp-muted); }
+
+/* ---------- Chip / Badge ---------- */
+.chip {
+    display: inline-flex; align-items: center; gap: .35rem; border-radius: 9999px; border: 1px solid var(--rp-line);
+    background: #fff; padding: .4rem .9rem; font: 600 .8125rem/1.1rem "Plus Jakarta Sans", sans-serif; color: var(--rp-muted);
+    text-decoration: none; transition: all .15s;
+}
+.chip:hover { border-color: var(--rp-primary-2); color: var(--rp-primary-2); }
+.chip-active, .chip.active { background: var(--rp-primary-2); border-color: var(--rp-primary-2); color: #fff !important; }
+.badge {
+    display: inline-flex; align-items: center; gap: .3rem; border-radius: 9999px; padding: .2rem .6rem;
+    font: 700 .6875rem/1rem "Plus Jakarta Sans", sans-serif; letter-spacing: .01em;
+}
+.badge-menunggu, .badge-pending { background: #fff4d6; color: #7a5600; }
+.badge-disetujui, .badge-terbit, .badge-aktif, .badge-tampil, .badge-success { background: #dcfce7; color: #166534; }
+.badge-ditolak, .badge-disembunyikan, .badge-danger { background: #ffdad6; color: #93000a; }
+.badge-netral { background: var(--rp-surface-mid); color: var(--rp-muted); }
+
+/* ---------- Kartu / Panel / Tabel ---------- */
+.panel, .card, .kartu { background: var(--rp-card); border-radius: 1rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .05); border: 1px solid rgba(0, 0, 0, .03); }
+.kicker { font: 700 .6875rem/1rem "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.meta { font-size: .75rem; color: #7a6a69; }
+.rp-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.rp-table th { text-align: left; padding: .75rem 1rem; font: 700 .6875rem/1rem "Plus Jakarta Sans", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--rp-muted); background: var(--rp-surface-low); }
+.rp-table td { padding: .85rem 1rem; border-top: 1px solid var(--rp-surface-mid); vertical-align: middle; }
+.rp-table tr:hover td { background: #fcfbfa; }
+.prose-rp p { margin-bottom: 1.1rem; line-height: 1.8; color: #3f3433; }
+.scroll-x { overflow-x: auto; scrollbar-width: none; }
+.img-zoom { transition: transform .5s ease; }
+.group:hover .img-zoom { transform: scale(1.05); }
+
+/* ---------- Pemetaan warna lama modul Wisata (marawa/arang/emas/krem) ---------- */
+.text-arang, .text-ink { color: var(--rp-text); } .bg-arang { background: var(--rp-text); }
+.bg-arang\/85 { background: rgba(26, 28, 27, .85); } .border-arang, .outline-arang { border-color: var(--rp-text); outline-color: var(--rp-primary-2); }
+.border-arang\/10, .border-arang\/12, .border-arang\/15 { border-color: var(--rp-line); }
+.divide-arang\/10 > :not([hidden]) ~ :not([hidden]) { border-color: var(--rp-line); }
+.text-krem { color: #fdfbf7; } .bg-krem, .bg-kertas { background: var(--rp-surface); }
+.text-marawa-600, .text-marawa-700, .text-marawa-800 { color: var(--rp-primary-2); }
+.bg-marawa-50 { background: #fff1f0; } .bg-marawa-600, .bg-marawa-700 { background: var(--rp-primary-2); }
+.border-marawa-600\/25 { border-color: rgba(139, 30, 38, .25); } .accent-marawa-600 { accent-color: var(--rp-primary-2); }
+.text-emas-700 { color: var(--rp-secondary); } .bg-emas-50 { background: #fff8e6; } .border-emas-400\/40 { border-color: rgba(246, 190, 57, .45); }
+.text-laut-600 { color: #0369a1; }
+
+/* ---------- Peta ---------- */
+.leaflet-container { font-family: "Inter", sans-serif; z-index: 0; }
+.rp-map-popup { min-width: 180px; }
+.rp-map-popup img { width: 100%; height: 90px; object-fit: cover; border-radius: .5rem; margin-bottom: .4rem; }
+.rp-map-popup b { display: block; font: 700 .85rem/1.2 "Plus Jakarta Sans", sans-serif; color: var(--rp-text); }
+.rp-map-popup small { color: var(--rp-muted); }
+.rp-map-popup a { display: inline-block; margin-top: .35rem; font-weight: 700; color: var(--rp-primary-2); }
+.rp-pin { width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.rp-pin-wisata { background: var(--rp-primary-2); } .rp-pin-kuliner { background: #c27c00; } .rp-pin-event { background: #0f766e; }

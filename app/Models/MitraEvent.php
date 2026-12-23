@@ -3,39 +3,43 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 
 class MitraEvent extends Model
 {
     protected $fillable = [
-        'mitra_id', 'title', 'slug', 'description', 'category', 'location',
-        'start_date', 'end_date', 'cover_image', 'capacity', 'status',
+        'mitra_id',
+        'destinasi_id',
+        'title',
+        'slug',
+        'category',
+        'description',
+        'location',
+        'start_date',
+        'end_date',
+        'quota',
+        'price',
+        'ticket_types',
+        'cover_path',
+        'photos',
+        'verification_status',
+        'rejection_reason',
+        'latitude',
+        'longitude',
     ];
 
     protected $casts = [
-        'start_date' => 'datetime',
-        'end_date' => 'datetime',
+        'start_date'   => 'date',
+        'end_date'     => 'date',
+        'price'        => 'decimal:2',
+        'quota'        => 'integer',
+        'latitude'     => 'float',
+        'longitude'    => 'float',
+        'ticket_types' => 'array',
+        'photos'       => 'array',
     ];
-
-    protected static function booted()
-    {
-        static::creating(function ($event) {
-            $event->slug = $event->slug ?: Str::slug($event->title) . '-' . Str::random(5);
-        });
-    }
 
     public function mitra()
     {
         return $this->belongsTo(Mitra::class);
-    }
-
-    public function tickets()
-    {
-        return $this->hasMany(MitraEventTicket::class);
-    }
-
-    public function getTotalSoldAttribute(): int
-    {
-        return $this->tickets()->sum('sold');
     }
 }

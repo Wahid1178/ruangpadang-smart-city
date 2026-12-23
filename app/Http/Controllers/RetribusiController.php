@@ -16,7 +16,7 @@ class RetribusiController extends Controller
      */
     public function step1(Destinasi $destinasi)
     {
-        if ($destinasi->is_gratis || $destinasi->harga_tiket <= 0) {
+        if ($destinasi->harga_angka <= 0) {
             return back()->with(
                 'error',
                 'Destinasi ini tidak memiliki tiket berbayar.'
@@ -47,7 +47,7 @@ class RetribusiController extends Controller
 
         $quantity = $validated['quantity'];
 
-        $harga = $destinasi->harga_tiket;
+        $harga = $destinasi->harga_angka;
 
         $total = $harga * $quantity;
 
@@ -75,7 +75,7 @@ class RetribusiController extends Controller
     {
         if (!session()->has('retribusi_checkout')) {
             return redirect()
-                ->route('destinasi.index')
+                ->route('wisata.index')
                 ->with(
                     'error',
                     'Silakan pilih destinasi terlebih dahulu.'
@@ -97,7 +97,7 @@ class RetribusiController extends Controller
 {
     if (!session()->has('retribusi_checkout')) {
         return redirect()
-            ->route('destinasi.index')
+            ->route('wisata.index')
             ->with('error', 'Silakan pilih tiket terlebih dahulu.');
     }
 
@@ -126,7 +126,7 @@ class RetribusiController extends Controller
     public function pembayaran()
 {
     if (!session()->has('retribusi_checkout')) {
-        return redirect()->route('destinasi.index');
+        return redirect()->route('wisata.index');
     }
 
     $checkout = session('retribusi_checkout');
@@ -142,7 +142,7 @@ class RetribusiController extends Controller
     public function prosesPembayaran(Request $request)
 {
     if (!session()->has('retribusi_checkout')) {
-        return redirect()->route('destinasi.index')
+        return redirect()->route('wisata.index')
             ->with('error', 'Sesi checkout sudah berakhir.');
     }
 
@@ -163,7 +163,7 @@ class RetribusiController extends Controller
             'phone' => $checkout['pemesan']['phone'] ?? '',
 
             'quantity' => $checkout['quantity'],
-            'harga_satuan' => 0,
+            'harga_satuan' => $checkout['harga_satuan'] ?? 0,
             'total_amount' => $checkout['total'],
 
             'payment_method' => 'qris',

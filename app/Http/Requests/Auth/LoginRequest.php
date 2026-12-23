@@ -43,10 +43,17 @@ class LoginRequest extends FormRequest
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+            $decaySeconds = 60; // Durasi kunci sementara: 60 detik (1 menit)
+            RateLimiter::hit($this->throttleKey(), $decaySeconds);
+
+            $remaining = max(0, 3 - RateLimiter::attempts($this->throttleKey()));
+
+            $message = $remaining > 0
+                ? "Email atau kata sandi salah. Sisa percobaan sebelum akun dikunci: {$remaining} kali."
+                : "Terlalu banyak percobaan gagal (3 kali). Akun dikunci sementara selama {$decaySeconds} detik.";
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+                'email' => $message,
             ]);
         }
 
@@ -60,7 +67,7 @@ class LoginRequest extends FormRequest
      */
     public function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 3)) {
             return;
         }
 
@@ -69,10 +76,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
+            'email' => "Akun sementara dikunci karena 3 kali salah kata sandi. Silakan coba lagi dalam {$seconds} detik.",
         ]);
     }
 

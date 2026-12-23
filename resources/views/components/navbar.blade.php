@@ -15,7 +15,7 @@
                    class="py-2 transition-colors {{ request()->routeIs('home') ? 'text-primary font-bold border-b-2 border-primary' : 'font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface' }}">
                     Beranda
                 </a>
-                <a href="{{ route('destinasi.index') }}"
+                <a href="{{ route('wisata.index') }}"
                    class="py-2 transition-colors {{ request()->routeIs('destinasi.*') ? 'text-primary font-bold border-b-2 border-primary' : 'font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface' }}">
                     Destinasi Wisata
                 </a>
@@ -67,7 +67,7 @@
                class="py-2.5 font-label-lg text-label-lg {{ request()->routeIs('home') ? 'text-primary font-bold' : 'text-on-surface-variant' }}">
                 Beranda
             </a>
-            <a href="{{ route('destinasi.index') }}"
+            <a href="{{ route('wisata.index') }}"
                class="py-2.5 font-label-lg text-label-lg {{ request()->routeIs('destinasi.*') ? 'text-primary font-bold' : 'text-on-surface-variant' }}">
                 Destinasi Wisata
             </a>
